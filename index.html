@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenBets AI</title>
+  <meta name="description" content="GreenBets AI – Predicții sportive bazate pe inteligență artificială. Real Stats. Logic, not luck." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b3a1f" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-512.png" />
+  <style>
+    :root{
+      --bg:#0a0f0a; --panel:#0e1710; --brand:#19d16e; --txt:#e7f5ec; --muted:#8da79a; --danger:#ff6b6b;
+      --win:#2fdc8b; --loss:#ff6b6b; --push:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+    /* Splash */
+    #splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 600px at 50% 50%, #0f2b1c 0%, #0a0f0a 60%);z-index:999}
+    .s-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+    .logo-s{width:120px;height:120px;border-radius:24px;background:#000 url('icons/icon-192.png') center/80% no-repeat;box-shadow:0 0 40px rgba(25,209,110,.25), inset 0 0 0 1px #163524}
+    .scan{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(25,209,110,.6),transparent);animation:scan 2.2s infinite}
+    @keyframes scan{0%{transform:translateY(-200px)}50%{transform:translateY(0)}100%{transform:translateY(200px)}}
+    .matrix{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg, rgba(25,209,110,.06) 0 2px, transparent 2px 4px);opacity:.15;animation:pulse 3s infinite alternate}
+    @keyframes pulse{from{opacity:.05}to{opacity:.2}}
+    .s-title{font-weight:700;letter-spacing:.2px}
+    .s-sub{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" role="status" aria-live="polite">
+    <div class="matrix"></div>
+    <div class="scan"></div>
+    <div class="s-inner">
+      <div class="logo-s" aria-hidden="true"></div>
+      <div class="s-title">GreenBets AI</div>
+      <div class="s-sub">Real Stats</div>
+      <div class="s-sub">AI Analyzing Data…</div>
+      <audio id="splashAudio" src="assets/splash_ping.wav" preload="auto"></audio>
+    </div>
+  </div>
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:linear-gradient(90deg,#0b3a1f,transparent)">
+    <div style="display:flex;gap:10px;align-items:center">
+      <div style="width:36px;height:36px;border-radius:10px;background:#000 url('icons/icon-192.png') center/cover no-repeat;border:1px solid #163524" aria-hidden="true"></div>
+      <div>
+        <h1 style="font-size:18px;margin:0;letter-spacing:.3px">GreenBets AI</h1>
+        <div style="font-size:11px;color:#8da79a">Smart Bets · Real Stats · No Luck — Just Logic</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button id="installBtn" class="btn" hidden>Instalează</button>
+      <a id="buyBtn" class="btn" target="_blank" rel="noopener">Get Premium</a>
+      <a class="btn" href="#about">About</a>
+    </div>
+  </header>
+
+  <main style="max-width:980px;margin:0 auto;padding:18px">
+    <section id="today" class="card" style="background:#0e1710;border:1px solid #173825;border-radius:14px;padding:14px">
+      <div class="row" style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="display:inline-flex;gap:6px;align-items:center;background:#0f2b1c;border:1px solid #1c5236;border-radius:999px;padding:6px 10px;color:#a6eccc;font-size:12px">
+            Predicțiile de azi <span id="todayDate"></span>
+          </div>
+          <span style="color:#8da79a" id="announce"></span>
+        </div>
+        <div class="filters" style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="leagueFilter"></select>
+          <select id="resultFilter"><option value="">Toate</option><option>W</option><option>L</option><option>P</option></select>
+          <input type="date" id="dateFilter"/>
+        </div>
+      </div>
+      <div id="todayList" class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px"></div>
+      <div id="emptyToday" class="empty" hidden style="padding:24px;border:1px dashed #1c5236;border-radius:12px;text-align:center;color:#8da79a">Nu există predicții pentru data selectată.</div>
+    </section>
+
+    <section id="stats" class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px">
+      <div class="card" style="background:#0e1710;border:1px solid #173825;border-radius:14px;padding:14px">
+        <p style="margin:0 0 8px;color:#8da79a">ROI cumulat</p>
+        <p class="big" id="roiCum" style="font-size:28px;margin:2px 0 10px;color:#fff">0%</p>
+        <div style="height:1px;background:#163524;margin:12px 0"></div>
+        <p style="margin:0 0 8px;color:#8da79a">Win-rate (ultimele 30 zile)</p>
+        <p class="big" id="winRate" style="font-size:28px;margin:2px 0 10px;color:#fff">—</p>
+      </div>
+      <div class="card" style="background:#0e1710;border:1px solid #173825;border-radius:14px;padding:14px">
+        <p style="margin:0 0 8px;color:#8da79a">Ultimele 10 rezultate</p>
+        <div id="lastTen" class="row" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <canvas id="roiChart" width="600" height="160" style="margin-top:12px;width:100%;height:auto;background:#0f2b1c;border:1px solid #1c5236;border-radius:10px"></canvas>
+      </div>
+    </section>
+
+    <section id="premiumArea" class="card" hidden style="background:#0e1710;border:1px solid #173825;border-radius:14px;padding:14px;margin-top:14px">
+      <p style="margin:0 0 8px;color:#8da79a">GreenBets AI — Premium</p>
+      <p id="premiumMsg">Mulțumim! Acces Premium activ 🟢</p>
+      <div id="premiumContent">
+        <ul>
+          <li>Predicții VIP cu stake sizing avansat</li>
+          <li>Breakdown xG/xGA, conversie, formă</li>
+          <li>Export CSV & istoric extins</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="card" style="background:#0e1710;border:1px solid #173825;border-radius:14px;padding:14px;margin-top:14px">
+      <p style="margin:0 0 8px;color:#8da79a">Despre</p>
+      <p><strong>GreenBets AI</strong> oferă analize sportive bazate pe date și modele AI. Conținutul este informativ; nu reprezintă sfaturi financiare sau de jocuri de noroc. 18+. Jucați responsabil.</p>
+      <p style="color:#8da79a">Contact: <span id="contactEmail">greenbetsai@gmail.com</span> · Telegram: <a id="tg" href="#" target="_blank">link</a></p>
+      <p style="color:#8da79a;font-size:12px;margin-top:8px">Developed by GreenBets AI © 2025</p>
+    </section>
+
+    <p style="margin-top:20px;color:#8da79a;font-size:12px">© <span id="year"></span> GreenBets AI · PWA</p>
+  </main>
+
+  <script src="app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

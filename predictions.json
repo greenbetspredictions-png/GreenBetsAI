@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "announcement": "Predic\u021biile de azi sunt publicate la 12:00 UTC.",
+    "telegram_link": "https://t.me/GreenBetsFREEEE",
+    "contact_email": "greenbetsai@gmail.com",
+    "premium_buy_url": "https://gumroad.com/l/greenbetsai-premium-demo"
+  },
+  "predictions": [
+    {
+      "date": "2025-10-29",
+      "league": "LaLiga",
+      "match": "Real Madrid vs Girona",
+      "market": "WIN + Over 1.5",
+      "pick": "Real Madrid",
+      "odds": 1.75,
+      "confidence": 84,
+      "stake_units": 1,
+      "result": "W",
+      "notes": "Shot conversion +2.3x; home form strong."
+    },
+    {
+      "date": "2025-10-29",
+      "league": "UCL",
+      "match": "Barcelona vs Inter",
+      "market": "BTTS",
+      "pick": "Yes",
+      "odds": 1.9,
+      "confidence": 72,
+      "stake_units": 1,
+      "result": "P",
+      "notes": "Pressing matchup \u2192 high xG both sides."
+    },
+    {
+      "date": "2025-10-28",
+      "league": "Premier League",
+      "match": "Arsenal vs Spurs",
+      "market": "Over 2.5",
+      "pick": "Over",
+      "odds": 1.95,
+      "confidence": 69,
+      "stake_units": 1,
+      "result": "L"
+    },
+    {
+      "date": "2025-10-27",
+      "league": "NBA",
+      "match": "Lakers @ Warriors",
+      "market": "Spread",
+      "pick": "LAL +4.5",
+      "odds": 1.91,
+      "confidence": 65,
+      "stake_units": 1,
+      "result": "W"
+    },
+    {
+      "date": "2025-10-26",
+      "league": "e-Football",
+      "match": "KON vs PES All-Stars",
+      "market": "WIN",
+      "pick": "KON",
+      "odds": 2.1,
+      "confidence": 61,
+      "stake_units": 1,
+      "result": "W"
+    }
+  ]
+}
